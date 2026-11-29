@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-11-28T18:51:57.985Z",
+  "generated_at": "2026-11-29T00:30:06.719Z",
   "sources": {
     "plan": {
       "state": "ok",
-      "last_success_at": "2026-11-28T18:51:53.889Z",
-      "last_new_item_at": "2026-11-28T18:51:53.887Z",
+      "last_success_at": "2026-11-29T00:30:04.009Z",
+      "last_new_item_at": "2026-11-29T00:30:04.007Z",
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:53.889Z",
+      "last_attempt_at": "2026-11-29T00:30:04.009Z",
       "note": "some sections from the seed"
     },
     "dispatches": {
       "state": "ok",
-      "last_success_at": "2026-11-28T18:51:54.026Z",
+      "last_success_at": "2026-11-29T00:30:04.074Z",
       "last_new_item_at": "2026-10-28T21:35:02.000Z",
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:54.026Z",
+      "last_attempt_at": "2026-11-29T00:30:04.074Z",
       "note": null
     },
     "instagram": {
       "state": "ok",
-      "last_success_at": "2026-11-28T18:51:56.039Z",
+      "last_success_at": "2026-11-29T00:30:04.882Z",
       "last_new_item_at": "2026-10-08T05:40:49+0000",
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:56.039Z",
+      "last_attempt_at": "2026-11-29T00:30:04.882Z",
       "note": null,
       "token_fingerprint": "4970b811",
       "token_first_seen_at": "2026-10-29T21:29:49.695Z",
@@ -37,25 +37,25 @@
       "last_new_item_at": null,
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:56.040Z",
+      "last_attempt_at": "2026-11-29T00:30:04.882Z",
       "note": "videos are turned off in config"
     },
     "rides": {
       "state": "ok",
-      "last_success_at": "2026-11-28T18:51:56.662Z",
+      "last_success_at": "2026-11-29T00:30:05.135Z",
       "last_new_item_at": null,
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:56.662Z",
+      "last_attempt_at": "2026-11-29T00:30:05.135Z",
       "note": null
     },
     "position": {
       "state": "ok",
-      "last_success_at": "2026-11-28T18:51:57.220Z",
+      "last_success_at": "2026-11-29T00:30:05.832Z",
       "last_new_item_at": null,
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:57.220Z",
+      "last_attempt_at": "2026-11-29T00:30:05.832Z",
       "note": "no points in the feed yet"
     },
     "weather": {
@@ -64,16 +64,16 @@
       "last_new_item_at": null,
       "consecutive_failures": 0,
       "last_error": null,
-      "last_attempt_at": "2026-11-28T18:51:57.220Z",
+      "last_attempt_at": "2026-11-29T00:30:05.833Z",
       "note": "no position"
     },
     "substack": {
       "state": "broken",
       "last_success_at": "2026-11-27T08:13:03.008Z",
       "last_new_item_at": null,
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP 403 from https://noshortcutsclub.substack.com/feed: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam",
-      "last_attempt_at": "2026-11-28T18:51:54.184Z",
+      "last_attempt_at": "2026-11-29T00:30:04.158Z",
       "note": "no written post yet"
     }
   },
