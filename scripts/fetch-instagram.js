@@ -4,6 +4,15 @@
 const crypto = require("crypto");
 const C = require("./lib/common");
 
+// A few captions arrive from Meta with their emoji double-encoded: the UTF-8 bytes read as Latin-1, so a
+// ship emoji comes as "\u00f0\u009f\u009b\u00b3". When a caption is made only of such bytes and they
+// form valid UTF-8, read them back properly. Anything else (plain text, "café", real emoji) is left alone.
+function fixCaption(s) {
+  if (!s || !/[\u0080-\u00ff]/.test(s) || /[^\u0000-\u00ff]/.test(s)) return s || "";
+  const back = Buffer.from(s, "latin1").toString("utf8");
+  return back.includes("\ufffd") ? s : back;
+}
+
 function hosts(ctx) {
   const st = (ctx.status && ctx.status.sources && ctx.status.sources.instagram) || {};
   const configured = (ctx.config.sources.instagramApiHost || "graph.instagram.com").replace(/^https?:\/\//, "");
@@ -35,7 +44,7 @@ async function run(ctx) {
   const limit = ctx.config.sources.instagramPostLimit || 60;
   const json = await withHost(ctx, host => C.fetchJSON(`https://${host}/v21.0/${encodeURIComponent(userId)}/media?fields=${fields}&limit=${limit}&access_token=${encodeURIComponent(token)}`));
   const items = (json.data || []).map(m => ({
-    id: m.id, caption: m.caption || "", media_type: m.media_type,
+    id: m.id, caption: fixCaption(m.caption), media_type: m.media_type,
     media_url: m.media_type === "VIDEO" ? (m.thumbnail_url || m.media_url) : m.media_url,
     permalink: m.permalink, timestamp: m.timestamp
   })).sort((a, b) => b.timestamp.localeCompare(a.timestamp));
@@ -51,5 +60,5 @@ async function run(ctx) {
   return { newestItemAt: items[0] ? items[0].timestamp : null, extra: { token_fingerprint: fp, token_first_seen_at: tokenSeen, api_host: ctx.apiHost } };
 }
 
-module.exports = { run, hosts };
+module.exports = { run, hosts, fixCaption };
 if (require.main === module) run({ config: C.loadConfig(), status: C.loadStatus() }).catch(e => { console.error(e); process.exit(1); });

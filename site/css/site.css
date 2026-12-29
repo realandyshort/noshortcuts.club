@@ -766,3 +766,49 @@ body.has-strip { padding-bottom: 2.2rem; }
 .marker.has-rider.flip .place { left: auto; right: 30px; }
 .marker.has-rider.live::before { content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--persimmon); animation: live-ring 1.8s ease-out infinite; }
 @media (max-width: 600px) { .marker .rider-box { width: 38px; } .marker.has-rider .place { left: 25px; } .marker.has-rider.flip .place { right: 25px; } }
+
+/* ---- Home page, reformatted (2026-12-29, from Andy): no map on the home page. Under the banner: the Next up strip,
+   the three Help me boxes, the Instagram carousel, then the dispatch card, all the same width. ---- */
+[data-section][data-off] { display: none !important; }      /* a section left out of home.sectionOrder */
+.section[data-section="latest"] { padding-bottom: 0.75rem; }
+.section[data-section="help"], .section[data-section="instagram"] { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.section[data-section="dispatch"] { padding-top: 0.75rem; }
+/* Next up as one strip: the plan chips, then the black box filling the rest of the row */
+.now-strip { flex-direction: row; align-items: center; padding: 0.8rem; }
+.now-strip > .chips { flex: 0 0 auto; padding-left: 0.5rem; }
+.now-strip > .now { flex: 1 1 auto; }
+/* Instagram carousel: a strip of photos in a card the height of the dispatch card */
+/* three bands of one height on wide screens: --band-height is set on #home by js/home.js */
+#home .help-grid, #home .dispatch { min-height: var(--band-height, 0px); }
+.ig-card { position: relative; height: var(--band-height, clamp(240px, 24vw, 320px)); background: var(--peach); border-color: var(--peach); }
+.ig-card.empty { display: grid; place-items: center; }
+.ig-track { display: flex; gap: 6px; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; outline-offset: -3px; }
+.ig-track::-webkit-scrollbar { display: none; }
+.ig-tile { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 5; scroll-snap-align: start; overflow: hidden; background: var(--cream-deep); display: block; color: var(--cream); text-decoration: none; }
+.ig-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.ig-tile:hover img { transform: scale(1.03); }
+.ig-tile > .tag { left: 0.5rem; bottom: 0.5rem; font-size: 0.56rem; max-width: calc(100% - 1rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; z-index: 2; }
+.ig-words { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.6rem 0.7rem; background: var(--ink); border-radius: 8px; display: flex; flex-direction: column; gap: 0.3rem; opacity: 0; transition: opacity 0.2s; z-index: 3; }
+.ig-tile:hover .ig-words, .ig-tile:focus-visible .ig-words { opacity: 1; }
+.ig-words .mono { font-size: 0.56rem; color: var(--peach); }
+.ig-cap { font-size: 0.8rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+.ig-head { position: absolute; top: 0.7rem; left: 0.7rem; right: 0.7rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; pointer-events: none; z-index: 4; }
+.ig-head > * { pointer-events: auto; }
+.ig-head .tag { position: static; }
+.ig-follow { box-shadow: 0 2px 10px rgba(22, 20, 18, 0.25); }
+.ig-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--ink); color: var(--cream); display: grid; place-items: center; cursor: pointer; z-index: 4; box-shadow: 0 2px 10px rgba(22, 20, 18, 0.3); transition: background 0.15s, color 0.15s; }
+.ig-arrow svg { width: 16px; height: 16px; }
+.ig-arrow.prev { left: 0.7rem; }
+.ig-arrow.prev svg { transform: rotate(180deg); }
+.ig-arrow.next { right: 0.7rem; }
+.ig-arrow:hover { background: var(--persimmon); color: var(--ink); }
+@media (hover: none) { .ig-words { opacity: 1; } .ig-tile > .tag { display: none; } }
+@media (max-width: 900px) {
+  .now-strip { flex-direction: column; align-items: stretch; }
+  /* tablets and phones: one big photo at a time with the next one peeking in; the card takes the photos' height */
+  #home .help-grid, #home .dispatch { min-height: 0; }
+  .ig-card { height: auto; }
+  .ig-card.empty { min-height: 240px; }
+  .ig-track { height: auto; }
+  .ig-tile { height: auto; width: min(78%, 400px); }
+}

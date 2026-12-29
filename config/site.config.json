@@ -60,10 +60,18 @@
     "sectionOrder": [
       "banner",
       "latest",
+      "help",
+      "instagram",
       "dispatch",
       "substack",
       "videos"
     ],
+    "_sectionOrder": "The home page, top to bottom: banner, latest (the Next up strip), help (the three Help me boxes), instagram (the photo carousel), dispatch (the audio player), substack, videos. Move a name to move its section; take a name out to switch that section off.",
+    "instagram": {
+      "_note": "The Instagram carousel on the home page. count: how many of the newest posts it shows. autoSeconds: how often it moves on by itself (0 = only when someone uses the arrows or swipes).",
+      "count": 12,
+      "autoSeconds": 4
+    },
     "dayCards": 5,
     "_milesCompare": "The MILES view's infographics: each is a label, the length of one (miles, or feet for small things), an icon (globe, runner or person) and 'each', how many one drawn icon stands for (the globe draws one big globe with the lap as an arc instead). people holding hands: 5.2 ft each, the average adult arm span (about 5.6 ft fingertip to fingertip) less the overlap where two hands clasp.",
     "_rider": "Wherever a route shows where the ride is, a little Andy on the bike is drawn in place of a dot. potatoUntil: Potato the dog rides in a basket on the front up to and including the plan day that rides into this place, and is gone (basket and all) from the day after. Leave it empty for no Potato at all. potatoColor / potatoEarColor: his coat and his ears.",
@@ -145,6 +153,13 @@
       "earlier": "EARLIER ENTRIES",
       "video": "WATCH · RECORDED ON THE ROAD",
       "blurb": "A few minutes from the road, recorded on the phone and posted automatically."
+    },
+    "instagram": {
+      "kicker": "LATEST ON INSTAGRAM",
+      "follow": "Follow @wicked.short",
+      "label": "The latest photos on Instagram",
+      "prev": "Earlier photos",
+      "next": "More photos"
     },
     "substack": {
       "kicker": "LATEST FROM SUBSTACK",

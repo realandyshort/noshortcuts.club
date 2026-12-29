@@ -50,7 +50,8 @@
   </section>
 
   <!-- Home sections. js/home.js fills them from the data files and puts them in the order set in
-       config (home.sectionOrder). A section whose source is broken is hidden entirely. -->
+       config (home.sectionOrder); a section not named there is switched off. A section whose source
+       is broken is hidden entirely. The map lives on its own page (map.html), not here. -->
 
   <main id="home">
 
@@ -89,32 +90,69 @@
       </div>
     </section>
 
+    <!-- Next up: one strip under the banner. The day's plan chips and the black box (where the ride is
+         now when the tracker says, local time and weather, then what the plan says comes next). -->
     <section class="section" data-section="latest">
       <div class="wrap">
-        <!-- One grid, four cards. Desktop: map and the latest photo side by side at the same height,
-             then under them, in the same columns, "next up" under the map and the photo's words under
-             the photo. Phones (one column): map, photo, the photo's words right under it, then next up.
-             The order is set by grid-template-areas in css/site.css. -->
-        <div class="latest-grid" id="latest-grid">
-          <div class="card map-card" id="map-card">
-            <svg id="map" preserveAspectRatio="xMidYMid meet" aria-label="Map of the Americas with the route"></svg>
-            <div class="map-legend" id="map-legend"></div>
-            <a class="map-open" href="map.html" data-href="map" data-config="copy.map.opens">Open the full map</a>
-          </div>
-          <!-- The latest photo, with its own caption and when it was posted right under it -->
-          <article class="card photo-card">
-            <div class="photo" id="latest-photo"></div>
-            <div class="photo-words">
-              <p class="kicker" id="latest-kicker"></p>
-              <p class="caption" id="latest-caption"></p>
-              <p class="caption-note" id="latest-caption-note" hidden></p>
+        <article class="card now-card now-strip" id="now-card">
+          <div class="chips" id="latest-chips"></div>
+          <div class="now" id="now-band" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Help me: the same three asks as the bottom of the About page (mail drops, playlists, suggestions),
+         one row the width of the cards below. Wording from config copy.help.*, links from config links.*
+         (an empty link hides its button). -->
+    <section class="section" data-section="help">
+      <div class="wrap">
+        <div class="help-grid">
+          <article class="card help-card help-peach">
+            <p class="kicker" data-config="copy.help.mail.kicker">MAIL DROPS</p>
+            <h3 data-config="copy.help.mail.title">Send me a box</h3>
+            <p data-config="copy.help.mail.text">On the US leg I pick up resupply boxes at three post offices: Fairbanks, Seattle and San Diego. Mail yours by USPS, write “Hold for cyclist” on it, and email me so I know it’s coming.</p>
+            <div class="actions">
+              <a class="btn btn-small btn-ink" href="#" data-href="mailDrops" data-config="copy.help.mail.button">Addresses and ship-by dates</a>
             </div>
           </article>
-          <article class="card now-card" id="now-card">
-            <div class="chips" id="latest-chips"></div>
-            <div class="now" id="now-band" hidden></div>
+          <article class="card help-card help-ink">
+            <p class="kicker" data-config="copy.help.playlists.kicker">PLAYLISTS</p>
+            <h3 data-config="copy.help.playlists.title">Add to my playlists</h3>
+            <p data-config="copy.help.playlists.text">I ride to two playlists. Listen along, or send me a song for either one.</p>
+            <div class="playlist">
+              <p><b data-config="copy.help.playlists.energy.name">Biking Jams</b> <span class="mono" data-config="copy.help.playlists.energy.mood">ENERGY · UPBEAT</span></p>
+              <div class="actions">
+                <a class="btn btn-small btn-persimmon" href="#" data-href="playlistEnergyAdd" data-config="copy.help.playlists.add">Send a song</a>
+                <a class="btn btn-small btn-outline-cream" href="#" data-href="playlistEnergy" data-config="copy.help.playlists.listen">Listen</a>
+              </div>
+            </div>
+            <div class="playlist">
+              <p><b data-config="copy.help.playlists.feelings.name">Feelings</b> <span class="mono" data-config="copy.help.playlists.feelings.mood">FEELINGS · EMOTIONS</span></p>
+              <div class="actions">
+                <a class="btn btn-small btn-persimmon" href="#" data-href="playlistFeelingsAdd" data-config="copy.help.playlists.add">Send a song</a>
+                <a class="btn btn-small btn-outline-cream" href="#" data-href="playlistFeelings" data-config="copy.help.playlists.listen">Listen</a>
+              </div>
+            </div>
+          </article>
+          <article class="card help-card help-persimmon">
+            <p class="kicker" data-config="copy.help.suggest.kicker">SUGGESTIONS</p>
+            <h3 data-config="copy.help.suggest.title">Tell me where to go</h3>
+            <p data-config="copy.help.suggest.text">Know a road, a meal, a hot spring or a view I shouldn’t miss? Tell me where it is and why. The map shows when I’ll be nearby.</p>
+            <div class="actions">
+              <a class="btn btn-small btn-ink" href="#" data-href="suggest" data-config="copy.help.suggest.button">Email a suggestion</a>
+              <a class="btn btn-small btn-outline-ink" href="map.html" data-href="map" data-config="copy.help.suggest.mapLink">Check the map</a>
+            </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Instagram: the most recent posts as a carousel, in a card the size of the dispatch card under it.
+         js/home.js fills it (config home.instagram, copy.instagram). A picture that will not load drops
+         out; with no pictures at all the brand placeholder shows instead. -->
+    <section class="section" data-section="instagram">
+      <div class="wrap">
+        <div class="card ig-card" id="ig-card"></div>
       </div>
     </section>
 
@@ -178,7 +216,6 @@
   <script src="js/rider.js"></script>
   <script src="js/site.js"></script>
   <script src="js/stats.js"></script>
-  <script src="js/map.js"></script>
   <script src="js/banner.js"></script>
   <script src="js/home.js"></script>
   <script src="js/edit.js"></script>

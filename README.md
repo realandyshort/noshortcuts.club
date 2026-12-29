@@ -53,7 +53,7 @@ Open `config/site.config.json` in any text editor. Keep the quotes and commas as
   following the route) and `zoomOutMax` (how many levels it may zoom out so a long day fits). `copy.map.ask*`
   is the "When will Andy be in ..." box and its answers (`{place}`, `{first}`, `{last}`, `{n}` fill in).
 - `home.map.geocoder` the lookup used when someone asks the map about a place that is not on the plan (OpenStreetMap's free Nominatim service by default; blank switches it off). The answer then says how close the ride comes, in miles, and on which day.
-- `home.rider` the little Andy on the bike that marks where the ride is (banner, home map, big map; drawn in `site/js/rider.js`). `potatoUntil`: Potato the dog rides in a basket on the front up to and including the plan day that rides into this place ("Los Angeles"), and is gone from the day after; leave it empty for no Potato. `potatoColor` and `potatoEarColor` are his coat and ears.
+- `home.rider` the little Andy on the bike that marks where the ride is (banner and big map; drawn in `site/js/rider.js`). `potatoUntil`: Potato the dog rides in a basket on the front up to and including the plan day that rides into this place ("Los Angeles"), and is gone from the day after; leave it empty for no Potato. `potatoColor` and `potatoEarColor` are his coat and ears.
 - `home.milesCompare` the MILES view's infographics: each is a label, the length of one (`miles`, or `feet` for small things like the reach of a person holding hands) and an `icon` (globe, runner or person). `copy.miles.*` the labels. The globe entry is the ring; tap round it (or the segment bar) to travel to that point of the road, and past one lap the rings spiral outward.
 - `copy.flips.open*` / `copy.flips.travel` the wording of the days mosaic: the peek's OPEN button, the hints ("double-click a tile", "tap a tile, then tap open") and the opened day's Travel button.
 - `menu.*` the words in the header (Home, Map, Route plan, About, the Subscribe button, and `wordmarkWith` + `wordmarkWithEm`, the "with Andy" + "Short" after the name, also the subtitle under the big title on the home page). Map opens the full map page; Route plan opens the sheet at the tab of the segment being ridden (`plan.tabGids`, the number after `#gid=` in each tab's address).
@@ -70,8 +70,14 @@ Open `config/site.config.json` in any text editor. Keep the quotes and commas as
   invite link stops working after 7 days. An empty link hides its button.
 - `copy.about.portraitSrc` the address of your portrait photo once you have one (put the file in
   `site/assets/` and write `assets/portrait.jpg`).
-- `home.sectionOrder` the order of the home-page sections. `home.dayCards` how many day cards.
-  `home.bannerHeight`, `home.titleSize`, `home.photoHeight`, `home.mapHeight` the main sizes.
+- `home.sectionOrder` the home page, top to bottom: `banner`, `latest` (the Next up strip), `help` (the three
+  Help me boxes, the same ones as on the About page), `instagram` (the photo carousel), `dispatch` (the audio
+  player), `substack`, `videos`. Move a name to move its section; take a name out to switch that section off.
+  The map is not on the home page any more: it has its own page (Map in the menu).
+- `home.instagram.count` how many of the newest Instagram posts the carousel shows; `home.instagram.autoSeconds`
+  how often it moves on by itself (0 = never). `copy.instagram.*` its label and the Follow button. On a wide
+  screen the Help me row, the carousel and the dispatch card are kept at one height.
+- `home.dayCards` how many day cards. `home.bannerHeight`, `home.titleSize` the main sizes.
 - `sections.videos.enabled` set to `true` to turn the video section on.
 - `showDates` must stay `false` until you decide otherwise. While it is false, no calendar date or
   year appears anywhere, and anything that looks like one is scrubbed from captions and notes.

@@ -97,6 +97,8 @@
     var sections = {};
     home.querySelectorAll("[data-section]").forEach(function (s) { sections[s.getAttribute("data-section")] = s; });
     (c.home.sectionOrder || []).forEach(function (name) { if (sections[name]) home.appendChild(sections[name]); });
+    var listed = c.home.sectionOrder || [];
+    Object.keys(sections).forEach(function (k) { if (listed.indexOf(k) < 0) sections[k].setAttribute("data-off", ""); else sections[k].removeAttribute("data-off"); });   // a section not named in the order is switched off (css hides [data-off])
     if (!plan || !plan.days || !plan.days.length) { Object.keys(sections).forEach(function (k) { if (k !== "banner") sections[k].hidden = true; }); return; }
 
     var day = ctx.day, d = Trip.day(plan, day), total = plan.days.length;
@@ -185,47 +187,20 @@
     else if (!live) counter("vsPlan", "±0", "", L.vsPlan || "DAYS VS. THE PLAN");
     document.getElementById("banner-note").textContent = showMarker && !travelling ? (c.home.positionNote || "") : "";
 
-    /* ---- Latest photo (today: newest post; another day: that day's photo) ---- */
-    // Today, and a simulated day (?day=), show the newest post, as the brief asks; a time-travelled
-    // day shows that day's own photo from the archive.
+    /* ---- Instagram carousel (today: the newest posts; another day: that day's own photos) ---- */
+    // Today, and a simulated day (?day=), show the newest posts; a time-travelled day shows that
+    // day's own photos (live posts from that day, else the archive).
     var newest = igOK ? ctx.data.instagram.items[0] : null;
     var newestDay = newest ? Trip.dayOfTimestamp(plan, newest.timestamp, ctx.offset) : NaN;
     var useNewest = live || (ctx.testDay && !travelling);
     var tagDay = (live && newest && newestDay >= 1 && newestDay <= total) ? newestDay : day;
     var td = Trip.day(plan, tagDay);
-    var shot = useNewest ? (newest && newest.media_url ? { url: newest.media_url, link: newest.permalink, caption: newest.caption || "", timestamp: newest.timestamp } : null) : photoFor(ctx, day, archive);
-    var photo = document.getElementById("latest-photo");
-    photo.textContent = "";
-    if (shot) {
-      var img = ctx.fittedPhoto(photo, shot.url, scrub(shot.caption).slice(0, 120) || "Photo from day " + tagDay);
-      photo.appendChild(el("a", { href: shot.link || c.links.instagram, target: "_blank", rel: "noopener" }, [img]));
-      photo.appendChild(el("span", { class: "tag", text: Trip.dayTag(td) }));
-      // Instagram's picture addresses expire after a while. If this one will not load, try the next
-      // newest post (once), and failing that show the placeholder rather than a broken picture.
-      img.addEventListener("error", function () {
-        var items = (igOK && ctx.data.instagram.items) || [], alt = null;
-        for (var i = 0; i < items.length && !alt; i++) if (items[i].media_url && items[i].media_url !== shot.url) alt = items[i];
-        photo.textContent = "";
-        if (alt && !photo._retried) {
-          photo._retried = true;
-          var img2 = ctx.fittedPhoto(photo, alt.media_url, scrub(alt.caption || "").slice(0, 120));
-          img2.addEventListener("error", function () { photo.textContent = ""; photo.appendChild(ctx.photoPlaceholder(Trip.dayTag(td))); });
-          photo.appendChild(el("a", { href: alt.permalink || c.links.instagram, target: "_blank", rel: "noopener" }, [img2]));
-          photo.appendChild(el("span", { class: "tag", text: Trip.dayTag(td) }));
-        } else photo.appendChild(ctx.photoPlaceholder(Trip.dayTag(td)));
-      });
-    } else photo.appendChild(ctx.photoPlaceholder(Trip.dayTag(td)));
-    // Under the picture: when it was posted, then the caption as written (the day tag is on the picture)
-    var kick = document.getElementById("latest-kicker"), cap = document.getElementById("latest-caption"), capNote = document.getElementById("latest-caption-note");
-    if (shot) {
-      kick.textContent = postedLine(c, shot.timestamp);
-      cap.textContent = scrub(shot.caption || ""); cap.hidden = !cap.textContent; capNote.hidden = true;
-    } else {
-      kick.textContent = ((travelling ? (c.copy.travel.label || "TIME TRAVEL · DAY") : "DAY") + " " + tagDay).toUpperCase();
-      cap.hidden = false; cap.textContent = scrub(td.notes) || "";
-      capNote.textContent = (travelling && !archive) ? (c.copy.travel.plainDay || "") : (c.copy.latest.captionFallbackNote || "");
-      capNote.hidden = !cap.textContent && !travelling;
-    }
+    var igCfg = c.home.instagram || {}, igCount = Math.max(1, Math.min(30, Number(igCfg.count) || 12));
+    var shots;
+    if (useNewest) shots = igOK ? ctx.data.instagram.items.slice(0, igCount) : [];
+    else { shots = ctx.postsForDay(day); if (!shots.length && archive && archive.instagram) shots = archive.instagram; }
+    renderInstagram(ctx, document.getElementById("ig-card"), shots.filter(function (p) { return p && p.media_url; }), scrub, Trip.dayTag(td));
+    if (sections.instagram) sections.instagram.hidden = false;
     var chips = document.getElementById("latest-chips"); chips.textContent = "";
     var ride = rides ? Trip.rideForDay(plan, rides, tagDay) : (archive && archive.ride) || null;
     if (td.plan_miles > 0) chips.appendChild(el("span", { class: "chip", text: (c.copy.latest.plan || "PLAN") + " " + Math.round(td.plan_miles) + " MI" }));
@@ -261,19 +236,11 @@
     now.hidden = false;
     document.getElementById("now-card").hidden = false;
 
-    /* ---- Map (beside the photo) and the dispatch panel ---- */
-    var mapOK = !!(ctx.americas && ctx.route);
+    /* ---- The dispatch panel ---- */
     var dispOK = ctx.ok("dispatches") && ctx.data.dispatches && ctx.data.dispatches.items && ctx.data.dispatches.items.length;
     var archDisp = archive && archive.dispatches && archive.dispatches.length ? archive.dispatches : null;
-    var mapCard = document.getElementById("map-card"), dispatch = document.getElementById("dispatch");
-    mapCard.hidden = !mapOK;
-    document.getElementById("latest-grid").classList.toggle("single", !mapOK);
+    var dispatch = document.getElementById("dispatch");
     if (sections.dispatch) sections.dispatch.hidden = !(dispOK || archDisp);
-    if (mapOK) window.SiteMap.draw(document.getElementById("map"), {
-      americas: ctx.americas, route: ctx.route.points, fraction: fraction,
-      position: posOK ? [pos.lat, pos.lon] : ((!live && archive && archive.position) ? [archive.position.lat, archive.position.lon] : Trip.pointAtFraction(ctx.route.points, fraction)),
-      positionLabel: posOK ? (pos.place || "") : ((!live && archive && archive.position && archive.position.place) || d.to || ""), live: !!posOK, potato: !!(window.Rider && window.Rider.hasPotato(ctx, day)), copy: c.copy.map || {}, legend: document.getElementById("map-legend"), note: showMarker && !travelling ? c.home.positionNote : ""
-    });
     if (dispOK || archDisp) renderDispatch(ctx, dispatch, scrub, archDisp, day);
 
     /* ---- The latest written post on Substack (audio posts belong to the dispatch player) ---- */
@@ -338,6 +305,102 @@
         document.getElementById("banner-info").textContent = infoText;
       }
     });
+  }
+
+  /* The Instagram carousel: a strip of the most recent photos in a card the size of the dispatch card
+     under it. Each photo opens its post. Arrows step through; it also moves on by itself every few
+     seconds (never with "reduce motion" on, and not while it is hovered, focused or being touched).
+     Instagram's picture addresses expire after a while: a picture that will not load drops out of
+     the strip, and with none left the brand placeholder shows instead of an empty box. */
+  var igTimer = null, igSized = false;
+  function renderInstagram(ctx, card, posts, scrub, fallbackTag) {
+    var c = ctx.config, plan = ctx.plan, el = ctx.el, copy = c.copy.instagram || {}, cfg = c.home.instagram || {};
+    if (!card) return;
+    if (igTimer) { clearInterval(igTimer); igTimer = null; }
+    card.textContent = ""; card.classList.remove("empty");
+    function placeholder() {
+      card.textContent = ""; card.classList.add("empty");
+      card.appendChild(ctx.photoPlaceholder(fallbackTag));
+    }
+    if (!posts.length) { placeholder(); sizeInstagram(); return; }
+
+    var track = el("div", { class: "ig-track", tabindex: "0", role: "group", "aria-label": copy.label || "The latest photos on Instagram" });
+    var total = plan && plan.days ? plan.days.length : 0;
+    posts.forEach(function (p) {
+      var cap = scrub(p.caption || "").replace(/\s*\n[\s.]*(\n|$)/g, "\n").trim();
+      var img = el("img", { src: p.media_url, alt: cap.slice(0, 120) || "Photo on Instagram", loading: "lazy", draggable: "false" });
+      var tile = el("a", { class: "ig-tile", href: p.permalink || c.links.instagram, target: "_blank", rel: "noopener" }, [img]);
+      var n = plan ? Trip.dayOfTimestamp(plan, p.timestamp, ctx.offset) : NaN;
+      var dayTag = (n >= 1 && n <= total) ? Trip.dayTag(plan.days[n - 1]) : "";
+      if (dayTag) tile.appendChild(el("span", { class: "tag", text: dayTag }));
+      // the words sit on a solid ink panel over the foot of the picture (shown on hover; always on touch screens)
+      var words = el("span", { class: "ig-words" }, [el("span", { class: "mono", text: (dayTag ? dayTag + " · " : "") + postedLine(c, p.timestamp) })]);
+      if (cap) words.appendChild(el("span", { class: "ig-cap", text: cap }));
+      tile.appendChild(words);
+      img.addEventListener("error", function () {
+        tile.remove();
+        if (!track.querySelector(".ig-tile")) placeholder(); else update();
+      });
+      track.appendChild(tile);
+    });
+    card.appendChild(track);
+
+    // the label and the follow link sit on the pictures, on solid chips
+    var head = el("div", { class: "ig-head" }, [el("span", { class: "tag ig-kicker", text: copy.kicker || "LATEST ON INSTAGRAM" })]);
+    if (c.links.instagram) head.appendChild(el("a", { class: "btn btn-small btn-ink ig-follow", href: c.links.instagram, target: "_blank", rel: "noopener", text: copy.follow || "Follow on Instagram" }));
+    card.appendChild(head);
+
+    var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var prev = el("button", { class: "ig-arrow prev", type: "button", "aria-label": copy.prev || "Earlier photos", html: ARROW });
+    var next = el("button", { class: "ig-arrow next", type: "button", "aria-label": copy.next || "More photos", html: ARROW });
+    card.appendChild(prev); card.appendChild(next);
+
+    function step() { var t = track.querySelector(".ig-tile"); return t ? t.getBoundingClientRect().width + 6 : track.clientWidth; }
+    function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+    function update() {
+      var fits = track.scrollWidth <= track.clientWidth + 4;
+      prev.hidden = fits || track.scrollLeft <= 4; next.hidden = fits || atEnd();
+    }
+    function go(dir) {
+      var by = Math.max(step(), Math.floor(track.clientWidth * 0.8 / step()) * step());   // most of a screenful, in whole photos
+      track.scrollBy({ left: dir * by, behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+
+    // moves on by itself: one photo at a time, back to the start after the last
+    var secs = Number(cfg.autoSeconds), paused = false;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ["pointerenter", "focusin", "touchstart"].forEach(function (ev) { card.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ["pointerleave", "focusout"].forEach(function (ev) { card.addEventListener(ev, function () { paused = false; }); });
+    if (secs > 0 && !still) igTimer = setInterval(function () {
+      if (paused || document.hidden || !card.isConnected || track.scrollWidth <= track.clientWidth + 4) return;
+      if (atEnd()) track.scrollTo({ left: 0, behavior: "smooth" }); else track.scrollBy({ left: step(), behavior: "smooth" });
+    }, secs * 1000);
+
+    sizeInstagram();
+    setTimeout(update, 0);
+  }
+  // "The same size": on wide screens the Help me row, the carousel and the dispatch card are three bands of
+  // one height, the tallest of the row's and the dispatch card's own heights (css --band-height on #home),
+  // kept in step when either changes. On tablets and phones, where the cards stack, css sizes them.
+  function sizeInstagram() {
+    var home = document.getElementById("home"), dispatch = document.getElementById("dispatch"), help = home.querySelector("[data-section=help] .help-grid");
+    function own(node) { return (node && node.offsetParent !== null) ? node.offsetHeight : 0; }
+    function fit() {
+      home.style.removeProperty("--band-height");                 // measure each at its own height first
+      if (window.innerWidth <= 900) return;
+      var h = Math.max(own(help), own(dispatch));
+      if (h > 120) home.style.setProperty("--band-height", h + "px");
+    }
+    fit(); setTimeout(fit, 0);
+    if (igSized) return;
+    igSized = true;
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(fit); if (dispatch) ro.observe(dispatch); if (help) ro.observe(help); }
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
 
   function renderDispatch(ctx, box, scrub, archDisp, day) {
