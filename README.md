@@ -64,6 +64,10 @@ Open `config/site.config.json` in any text editor. Keep the quotes and commas as
   button shows when hovered (empty hides the button).
 - `copy.*` all the sentences on the pages: the About page (`copy.about.bio`, `copy.about.quote`,
   `copy.about.why`), the footer, the dispatch panel, the placeholders.
+- `copy.help.*` the HELP ME section at the bottom of the About page (`about.html#help`): mail drops, suggestions
+  and playlists. Its buttons open `links.mailDrops`, `links.suggest`, `links.playlistEnergy` / `links.playlistEnergyAdd`
+  and `links.playlistFeelings` / `links.playlistFeelingsAdd`. The two "Add" links are emails, because a Spotify
+  invite link stops working after 7 days. An empty link hides its button.
 - `copy.about.portraitSrc` the address of your portrait photo once you have one (put the file in
   `site/assets/` and write `assets/portrait.jpg`).
 - `home.sectionOrder` the order of the home-page sections. `home.dayCards` how many day cards.
@@ -106,7 +110,7 @@ About a minute later the change is live. (Your browser agent can do this too.)
 ## What the robot does every hour
 
 1. **Route plan**: reads every "Segment N" tab of the public Google Sheet. A tab that does not exist
-   yet (Segment 6 today) comes from `seed/route_days_seed.csv` and switches to the sheet the moment
+   yet comes from `seed/route_days_seed.csv` and switches to the sheet the moment
    the tab appears. The 543 days are never incomplete.
 2. **Dispatches**: the podcast RSS feed.
    **Substack**: the publication feed, for the latest written post under the dispatch player (audio posts are left to the player).

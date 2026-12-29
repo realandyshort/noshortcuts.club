@@ -15,7 +15,13 @@
     "instagram": "https://www.instagram.com/wicked.short/",
     "substack": "https://noshortcutsclub.substack.com",
     "routePlan": "https://docs.google.com/spreadsheets/d/1qAlzQWOvfifr_0LJ1YUm8b1mv0ewg51yYJVj1JHcOyo/edit",
-    "youtube": "https://www.youtube.com/playlist?list=PLdutpqTR1PWY"
+    "youtube": "https://www.youtube.com/playlist?list=PLdutpqTR1PWY",
+    "mailDrops": "https://docs.google.com/spreadsheets/d/1qAlzQWOvfifr_0LJ1YUm8b1mv0ewg51yYJVj1JHcOyo/edit#gid=1090960330",
+    "suggest": "mailto:hello@noshortcuts.club?subject=Somewhere%20you%20should%20go",
+    "playlistEnergy": "https://open.spotify.com/playlist/7KT4SQCphykRHlrx9k6pjG",
+    "playlistEnergyAdd": "mailto:hello@noshortcuts.club?subject=Song%20for%20Biking%20Jams",
+    "playlistFeelings": "https://open.spotify.com/playlist/1Cc6Xc6DnlBmR9BCqXzDHh",
+    "playlistFeelingsAdd": "mailto:hello@noshortcuts.club?subject=Song%20for%20Feelings"
   },
   "signup": {
     "_note": "mode \"subscribe\" opens Substack's subscribe page with the email already filled in (one more tap there). mode \"direct\" posts the email straight to Substack's own free-signup endpoint, the one its embed form uses. Try direct with your own email once; switch back if Substack ever shows an error page.",
@@ -241,6 +247,34 @@
       "quote": "[One line that says why, in your own words.]",
       "why": "[A short paragraph on the why: what made you want to do it, what you hope to find, what you’re leaving and coming back to.]"
     },
+    "help": {
+      "_note": "The HELP ME section at the bottom of the About page (cards in order: mail, playlists, suggest). The buttons open links.mailDrops, links.suggest, links.playlistEnergy / links.playlistEnergyAdd and links.playlistFeelings / links.playlistFeelingsAdd. An empty link hides its button.",
+      "kicker": "HELP ME",
+      "title": "Want to",
+      "titleEm": "help?",
+      "mail": {
+        "kicker": "MAIL DROPS",
+        "title": "Send me a box",
+        "text": "On the US leg I pick up resupply boxes at three post offices: Fairbanks, Seattle and San Diego. Mail yours by USPS, write “Hold for cyclist” on it, and email me so I know it’s coming.",
+        "button": "Addresses and ship-by dates"
+      },
+      "suggest": {
+        "kicker": "SUGGESTIONS",
+        "title": "Tell me where to go",
+        "text": "Know a road, a meal, a hot spring or a view I shouldn’t miss? Tell me where it is and why. The map shows when I’ll be nearby.",
+        "button": "Email a suggestion",
+        "mapLink": "Check the map"
+      },
+      "playlists": {
+        "kicker": "PLAYLISTS",
+        "title": "Add to my playlists",
+        "text": "I ride to two playlists. Listen along, or send me a song for either one.",
+        "add": "Send a song",
+        "listen": "Listen",
+        "energy": { "name": "Biking Jams", "mood": "ENERGY · UPBEAT" },
+        "feelings": { "name": "Feelings", "mood": "FEELINGS · EMOTIONS" }
+      }
+    },
     "comingSoonTitleEm": "Short",
     "flips": {
       "hint": "CLICK A COUNTER OR THE MARK · DRAG THE LINE TO TRAVEL IN TIME",
@@ -318,7 +352,8 @@
       "2": 2018769757,
       "3": 1973643066,
       "4": 730615717,
-      "5": 1200222099
+      "5": 1200222099,
+      "6": 1015377039
     },
     "overviewGid": 1090960330,
     "_note": "tabGids: the id of each Segment tab in the sheet (the number after #gid= in its address), so the Route plan button opens the segment being ridden. A segment without one opens the Overview tab."
